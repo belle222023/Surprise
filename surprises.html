@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise For You 💕</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dp:#b5005b;--mid:#d81b7a;--pink:#e8608a;
+  --rose:#f48fb1;--pale:#fce8f0;--blush:#fff5f8;
+  --gold:#f9c74f;--cream:#fffaf5;--white:#ffffff;
+  --text:#3d1a28;--muted:#9e6070;
+  --glow:rgba(216,27,122,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Quicksand',sans-serif;
+  background:var(--cream);min-height:100vh;overflow-x:hidden;
+  cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Ctext y='20' font-size='18'%3E🌸%3C/text%3E%3C/svg%3E") 12 12,auto;
+}
+
+/* ─── FLOATING HEARTS BG ─── */
+.bg-layer{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-layer span{position:absolute;bottom:-60px;animation:floatUp linear infinite;opacity:0;font-size:1.2rem}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(1) rotate(0)}10%{opacity:.5}90%{opacity:.2}100%{opacity:0;transform:translateY(-115vh) scale(1.3) rotate(360deg)}}
+.bg-layer span:nth-child(1){left:4%;animation-duration:11s;animation-delay:0s}
+.bg-layer span:nth-child(2){left:13%;animation-duration:14s;animation-delay:2s;font-size:.9rem}
+.bg-layer span:nth-child(3){left:23%;animation-duration:9s;animation-delay:5s;font-size:1.5rem}
+.bg-layer span:nth-child(4){left:36%;animation-duration:12s;animation-delay:1s}
+.bg-layer span:nth-child(5){left:50%;animation-duration:10s;animation-delay:3.5s;font-size:.8rem}
+.bg-layer span:nth-child(6){left:62%;animation-duration:8s;animation-delay:6s;font-size:1.4rem}
+.bg-layer span:nth-child(7){left:73%;animation-duration:13s;animation-delay:.8s}
+.bg-layer span:nth-child(8){left:84%;animation-duration:10s;animation-delay:4s;font-size:1.8rem}
+.bg-layer span:nth-child(9){left:91%;animation-duration:11s;animation-delay:7s}
+.bg-layer span:nth-child(10){left:7%;animation-duration:9s;animation-delay:8s;font-size:1.1rem}
+.bg-layer span:nth-child(11){left:45%;animation-duration:15s;animation-delay:9s}
+.bg-layer span:nth-child(12){left:70%;animation-duration:12s;animation-delay:2.5s;font-size:1.3rem}
+
+/* ─── CONFETTI ─── */
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:200}
+
+/* ─── PROGRESS NAV ─── */
+#progress-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(255,245,248,.96);backdrop-filter:blur(20px);
+  border-bottom:2px solid var(--pale);
+  display:none;flex-direction:column;
+  box-shadow:0 4px 32px rgba(181,0,91,.12);
+}
+/* top bar */
+.nav-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;height:58px;gap:14px;
+}
+.nav-title{
+  font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dp);
+  font-style:italic;white-space:nowrap;flex:none;
+}
+/* current chapter pill */
+.nav-current{
+  flex:1;display:flex;align-items:center;gap:10px;
+  background:var(--pale);border-radius:50px;padding:7px 16px;
+  min-width:0;cursor:pointer;transition:background .2s;
+  border:2px solid var(--rose);
+}
+.nav-current:hover{background:#fdd8e8}
+.nav-current-emoji{font-size:1.2rem;flex:none}
+.nav-current-info{flex:1;min-width:0}
+.nav-current-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.18em;color:var(--pink);font-weight:700;display:block}
+.nav-current-name{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--dp);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.nav-current-arrow{font-size:.8rem;color:var(--pink);transition:transform .3s;flex:none}
+.nav-current-arrow.open{transform:rotate(180deg)}
+/* hamburger toggle btn */
+.nav-hamburger{
+  width:44px;height:44px;border-radius:14px;border:2px solid var(--rose);
+  background:var(--pale);cursor:pointer;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;transition:all .2s;flex:none;
+}
+.nav-hamburger:hover{background:var(--rose)}
+.nav-hamburger span{display:block;width:18px;height:2px;background:var(--dp);border-radius:2px;transition:all .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* progress bar */
+.progress-bar-outer{height:3px;background:var(--pale);width:100%}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--dp));width:0%;transition:width .5s ease}
+/* dropdown panel */
+#nav-panel{
+  overflow:hidden;max-height:0;transition:max-height .4s cubic-bezier(.4,0,.2,1);
+  border-top:0px solid var(--pale);
+}
+#nav-panel.open{max-height:520px;border-top:2px solid var(--pale)}
+.nav-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:0;
+  padding:12px;
+}
+@media(min-width:640px){.nav-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.nav-grid{grid-template-columns:repeat(5,1fr)}}
+.nav-item{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 14px;border-radius:16px;cursor:pointer;
+  transition:background .18s,transform .18s;position:relative;
+  border:2px solid transparent;
+}
+.nav-item:hover{background:var(--pale);border-color:var(--rose)}
+.nav-item.active{background:linear-gradient(135deg,#fce8f0,#ffd6e8);border-color:var(--pink)}
+.nav-item.done .nav-item-num::after{content:'✓';position:absolute;top:-3px;right:-3px;background:var(--pink);color:#fff;font-size:.55rem;width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.nav-item-num{
+  width:36px;height:36px;border-radius:12px;flex:none;position:relative;
+  background:var(--pale);border:2px solid var(--rose);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;transition:all .2s;
+}
+.nav-item.active .nav-item-num{background:linear-gradient(135deg,var(--pink),var(--dp));border-color:var(--dp);box-shadow:0 3px 12px var(--glow)}
+.nav-item-text{flex:1;min-width:0}
+.nav-item-ch{font-size:.6rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted);font-weight:700;display:block}
+.nav-item-name{font-family:'Playfair Display',serif;font-size:.88rem;color:var(--dp);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.nav-item.active .nav-item-ch,.nav-item.active .nav-item-name{color:var(--dp)}
+#nav-row{display:flex;align-items:center;gap:16px;width:100%}
+
+/* ─── LANDING ─── */
+#landing{
+  position:fixed;inset:0;z-index:150;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 30% 20%,#fce4ec,#f8bbd0 40%,#e91e8c 100%);
+  transition:opacity 1s ease,transform 1s ease;
+}
+#landing.hide{opacity:0;transform:scale(1.08);pointer-events:none}
+.envelope-scene{position:relative;width:240px;height:200px;cursor:pointer;margin-bottom:32px;filter:drop-shadow(0 12px 40px rgba(181,0,91,.5));transition:transform .4s cubic-bezier(.4,2,.6,1)}
+.envelope-scene:hover{transform:scale(1.08) rotate(-4deg)}
+.env-flap{transform-origin:top center;transition:transform .7s cubic-bezier(.4,2,.6,1)}
+.envelope-scene:hover .env-flap{transform:rotateX(-170deg)}
+.land-title{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,8vw,4.5rem);color:#fff;font-style:italic;text-shadow:0 4px 24px rgba(181,0,91,.5);margin-bottom:8px;animation:fadeD .9s ease both}
+.land-sub{font-size:1rem;color:rgba(255,255,255,.88);letter-spacing:.12em;margin-bottom:32px;animation:fadeD .9s .2s ease both}
+.open-btn{
+  background:#fff;color:var(--dp);border:none;padding:16px 52px;border-radius:60px;
+  font-family:'Quicksand',sans-serif;font-size:1.1rem;font-weight:700;
+  cursor:pointer;box-shadow:0 10px 36px rgba(181,0,91,.4);letter-spacing:.05em;
+  transition:transform .25s,box-shadow .25s;animation:fadeD .9s .4s ease both;
+}
+.open-btn:hover{transform:translateY(-5px) scale(1.06);box-shadow:0 18px 48px rgba(181,0,91,.55)}
+@keyframes fadeD{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── TOAST & POPUP ─── */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:linear-gradient(135deg,var(--pink),var(--dp));
+  color:#fff;padding:12px 28px;border-radius:50px;
+  font-weight:700;font-size:.9rem;z-index:500;
+  opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;
+  box-shadow:0 8px 28px var(--glow);letter-spacing:.03em;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.popup-overlay{
+  position:fixed;inset:0;background:rgba(252,232,240,.9);backdrop-filter:blur(14px);
+  z-index:400;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .4s;
+}
+.popup-overlay.show{opacity:1;pointer-events:all}
+.popup{
+  background:#fff;border-radius:40px;padding:56px 48px;max-width:460px;width:90%;
+  text-align:center;box-shadow:0 28px 80px rgba(181,0,91,.25);
+  transform:scale(.8) translateY(20px);transition:transform .45s cubic-bezier(.4,2,.6,1);
+  border:2px solid var(--pale);
+}
+.popup-overlay.show .popup{transform:scale(1) translateY(0)}
+.popup-emoji{font-size:4rem;display:block;margin-bottom:18px}
+.popup h2{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--dp);margin-bottom:14px;font-style:italic}
+.popup p{color:var(--muted);line-height:1.9;margin-bottom:28px;font-size:1rem}
+.popup-close{background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;border:none;padding:14px 40px;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 22px var(--glow);transition:transform .2s}
+.popup-close:hover{transform:scale(1.06)}
+
+/* ─── LIGHTBOX ─── */
+.lightbox{position:fixed;inset:0;background:rgba(30,5,20,.92);backdrop-filter:blur(16px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .35s}
+.lightbox.show{opacity:1;pointer-events:all}
+.lb-img{max-width:90vw;max-height:80vh;border-radius:20px;box-shadow:0 24px 80px rgba(0,0,0,.7);transform:scale(.88);transition:transform .4s cubic-bezier(.4,2,.6,1)}
+.lightbox.show .lb-img{transform:scale(1)}
+.lb-close{position:absolute;top:22px;right:28px;font-size:1.8rem;color:#fff;cursor:pointer;background:none;border:none;transition:transform .2s;opacity:.8}
+.lb-close:hover{transform:scale(1.2) rotate(90deg);opacity:1}
+
+/* ─── CHAPTER WRAPPER ─── */
+#chapters-root{display:none;position:relative;z-index:1}
+.chapter{display:none;min-height:100vh;padding:90px 24px 80px}
+.chapter.active{display:block;animation:chapterIn .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes chapterIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.chapter-inner{max-width:900px;margin:0 auto}
+
+/* ─── CHAPTER NAV FOOTER ─── */
+.ch-footer{display:flex;justify-content:space-between;align-items:center;margin-top:64px;padding-top:32px;border-top:2px solid var(--pale)}
+.ch-btn{
+  background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;
+  border:none;padding:14px 36px;border-radius:50px;font-family:'Quicksand',sans-serif;
+  font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 6px 22px var(--glow);
+  transition:transform .2s,box-shadow .2s;letter-spacing:.04em;
+}
+.ch-btn:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 32px var(--glow)}
+.ch-btn.ghost{background:transparent;color:var(--dp);border:2px solid var(--rose);box-shadow:none}
+.ch-btn.ghost:hover{background:var(--pale);box-shadow:none}
+.ch-badge{font-family:'Playfair Display',serif;font-size:.85rem;color:var(--muted);font-style:italic}
+
+/* ─── SECTION HEADING ─── */
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);color:var(--dp);text-align:center;margin-bottom:10px;font-style:italic}
+.sec-sub{text-align:center;color:var(--muted);margin-bottom:44px;font-size:.95rem;letter-spacing:.06em}
+.chapter-label{display:inline-block;background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;padding:6px 20px;border-radius:50px;margin-bottom:18px;font-weight:700}
+
+/* ═══════════════════════════════════
+   CHAPTER 1 — THE WELCOME
+═══════════════════════════════════ */
+.hero-wrap{text-align:center;padding:20px 0 40px}
+.hero-ring{
+  width:180px;height:180px;border-radius:50%;margin:0 auto 32px;
+  background:linear-gradient(135deg,var(--pale),var(--rose));
+  border:4px solid var(--rose);display:flex;align-items:center;justify-content:center;
+  font-size:5rem;box-shadow:0 0 0 8px rgba(240,98,138,.15),0 12px 48px var(--glow);
+  animation:ringPulse 3s ease-in-out infinite;
+}
+@keyframes ringPulse{0%,100%{box-shadow:0 0 0 8px rgba(240,98,138,.15),0 12px 48px var(--glow)}50%{box-shadow:0 0 0 18px rgba(240,98,138,.08),0 12px 64px var(--glow)}}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5rem);color:var(--dp);font-style:italic;line-height:1.1;margin-bottom:22px;text-shadow:0 4px 30px rgba(181,0,91,.15)}
+.hero-p{color:var(--muted);font-size:1.1rem;line-height:2;max-width:540px;margin:0 auto 40px}
+.hero-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.h-card{background:#fff;border-radius:28px;padding:28px 20px;text-align:center;border:2px solid var(--pale);box-shadow:0 6px 28px rgba(181,0,91,.08);transition:transform .3s,box-shadow .3s,border-color .3s}
+.h-card:hover{transform:translateY(-10px);box-shadow:0 18px 48px rgba(181,0,91,.2);border-color:var(--rose)}
+.h-card-icon{font-size:2.8rem;display:block;margin-bottom:12px}
+.h-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dp);margin-bottom:6px;font-style:italic}
+.h-card p{font-size:.85rem;color:var(--muted);line-height:1.7}
+
+/* ═══════════════════════════════════
+   CHAPTER 2 — PHOTO GALLERY
+═══════════════════════════════════ */
+.gallery-masonry{columns:3;gap:16px;margin-bottom:40px}
+@media(max-width:620px){.gallery-masonry{columns:2}}
+.gal-item{break-inside:avoid;border-radius:20px;overflow:hidden;margin-bottom:16px;position:relative;cursor:pointer;box-shadow:0 6px 24px rgba(181,0,91,.15);transition:transform .35s cubic-bezier(.4,2,.6,1),box-shadow .35s}
+.gal-item:hover{transform:scale(1.04) rotate(-1deg);box-shadow:0 18px 48px rgba(181,0,91,.35)}
+.gal-item img{width:100%;display:block}
+.gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(181,0,91,.7),transparent 50%);opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:16px}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-label{color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;font-style:italic}
+.polaroid-row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.polaroid{background:#fff;padding:12px 12px 44px;box-shadow:0 10px 36px rgba(181,0,91,.18);border-radius:4px;cursor:pointer;transition:transform .35s cubic-bezier(.4,2,.6,1),box-shadow .35s;position:relative}
+.polaroid:nth-child(1){transform:rotate(-5deg)}.polaroid:nth-child(2){transform:rotate(3deg)}.polaroid:nth-child(3){transform:rotate(-2deg)}.polaroid:nth-child(4){transform:rotate(4deg)}
+.polaroid:hover{transform:rotate(0) scale(1.09) translateY(-10px)!important;box-shadow:0 22px 56px rgba(181,0,91,.4);z-index:10}
+.polaroid img{width:150px;height:150px;object-fit:cover;display:block}
+.pol-cap{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Playfair Display',serif;font-size:1rem;color:var(--dp);font-style:italic}
+
+/* ═══════════════════════════════════
+   CHAPTER 3 — THE PUZZLE / CHALLENGE
+═══════════════════════════════════ */
+/* Word scramble */
+.scramble-wrap{background:#fff;border-radius:32px;padding:44px;box-shadow:0 8px 36px rgba(181,0,91,.12);border:2px solid var(--pale);text-align:center;margin-bottom:36px}
+.scramble-word{font-family:'Playfair Display',serif;font-size:3rem;color:var(--rose);letter-spacing:.25em;margin-bottom:24px;font-style:italic}
+.scramble-hint{font-size:.9rem;color:var(--muted);margin-bottom:20px}
+.letter-tiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+.tile{
+  width:48px;height:56px;border-radius:12px;border:2px solid var(--rose);
+  background:var(--pale);font-family:'Playfair Display',serif;font-size:1.5rem;
+  color:var(--dp);cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:transform .2s,background .2s;font-weight:700;user-select:none;
+}
+.tile:hover{transform:translateY(-4px) scale(1.1);background:var(--rose);color:#fff}
+.tile.selected{background:var(--dp);color:#fff;border-color:var(--dp);transform:scale(.92)}
+.answer-row{display:flex;gap:10px;justify-content:center;min-height:60px;flex-wrap:wrap;margin-bottom:20px}
+.ans-slot{width:48px;height:56px;border-radius:12px;border:2px dashed var(--rose);background:rgba(232,96,138,.06);font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dp);display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:700}
+.ans-slot.filled{background:var(--pale);border-style:solid}
+.ans-slot.correct{background:#e8f5e9;border-color:#66bb6a;color:#2e7d32}
+.ans-slot.wrong{background:#ffebee;border-color:#ef5350;color:#c62828;animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.scramble-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.s-btn{background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;border:none;padding:12px 28px;border-radius:50px;font-family:'Quicksand',sans-serif;font-size:.95rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px var(--glow);transition:transform .2s}
+.s-btn:hover{transform:scale(1.05)}
+.s-btn.outline{background:transparent;color:var(--dp);border:2px solid var(--rose);box-shadow:none}
+.scramble-feedback{margin-top:18px;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dp);min-height:36px;font-style:italic}
+.scramble-score-row{display:flex;gap:16px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.sc-chip{background:var(--pale);border:2px solid var(--rose);border-radius:50px;padding:8px 22px;font-family:'Playfair Display',serif;color:var(--dp);font-size:1rem;font-style:italic}
+
+/* ═══════════════════════════════════
+   CHAPTER 4 — LOVE LETTER
+═══════════════════════════════════ */
+.letter{background:#fff;border-radius:36px;padding:56px 56px 64px;position:relative;box-shadow:0 12px 56px rgba(181,0,91,.14);border:2px solid var(--pale);overflow:hidden}
+.letter::before{content:'💌';position:absolute;top:-16px;right:40px;font-size:3rem;filter:drop-shadow(0 4px 12px rgba(181,0,91,.4))}
+.letter-lines{position:absolute;inset:0;background:repeating-linear-gradient(transparent,transparent 47px,#fce8f0 47px,#fce8f0 48px);opacity:.3;pointer-events:none}
+.letter p{font-size:1.1rem;color:var(--text);line-height:2.2;margin-bottom:24px;position:relative;z-index:1}
+.letter-sig{font-family:'Playfair Display',serif;font-size:2rem;color:var(--dp);position:relative;z-index:1;font-style:italic}
+.letter-deco{position:absolute;bottom:24px;right:32px;font-size:2.2rem;opacity:.25;transform:rotate(-20deg)}
+@media(max-width:620px){.letter{padding:32px 24px 40px}}
+
+/* ═══════════════════════════════════
+   CHAPTER 5 — QUIZ CHALLENGE
+═══════════════════════════════════ */
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px}
+.quiz-progress-bar{flex:1;height:8px;background:var(--pale);border-radius:50px;overflow:hidden;min-width:120px}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--rose),var(--dp));border-radius:50px;transition:width .5s ease}
+.quiz-score-badge{background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;padding:6px 18px;border-radius:50px;font-weight:700;font-size:.85rem}
+.quiz-card{background:#fff;border-radius:32px;padding:44px;box-shadow:0 8px 36px rgba(181,0,91,.12);border:2px solid var(--pale);min-height:200px}
+.quiz-qnum{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:var(--muted);margin-bottom:10px;font-weight:700}
+.quiz-q{font-family:'Playfair Display',serif;font-size:1.65rem;color:var(--dp);margin-bottom:30px;font-style:italic;line-height:1.5}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.quiz-opts{grid-template-columns:1fr}}
+.quiz-opt{
+  border:2px solid var(--pale);background:var(--blush);border-radius:18px;padding:16px 20px;
+  font-family:'Quicksand',sans-serif;font-size:.95rem;font-weight:600;color:var(--text);
+  cursor:pointer;text-align:left;transition:all .22s;
+}
+.quiz-opt:hover:not(:disabled){border-color:var(--pink);background:#fff;transform:translateY(-3px);box-shadow:0 6px 20px rgba(181,0,91,.15)}
+.quiz-opt.correct{border-color:#66bb6a;background:#e8f5e9;color:#2e7d32}
+.quiz-opt.wrong{border-color:#ef5350;background:#ffebee;color:#c62828}
+.quiz-feedback{margin-top:22px;text-align:center;font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--dp);display:none;font-style:italic;padding:16px;background:var(--pale);border-radius:18px}
+.quiz-feedback.show{display:block;animation:fadeD .4s ease both}
+.quiz-next{margin-top:20px;display:none}
+.quiz-next.show{display:inline-block}
+.quiz-end{text-align:center;padding:30px 0}
+.quiz-end-score{font-family:'Playfair Display',serif;font-size:4rem;color:var(--dp);font-style:italic;line-height:1}
+.quiz-end-msg{font-size:1rem;color:var(--muted);margin-top:10px}
+
+/* ═══════════════════════════════════
+   CHAPTER 6 — INTERACTIVE CHALLENGES
+═══════════════════════════════════ */
+/* Memory Match */
+.memory-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:440px;margin:0 auto 24px}
+@media(max-width:480px){.memory-grid{grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px}}
+.mem-card{aspect-ratio:1;perspective:600px;cursor:pointer}
+.mem-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+.mem-card.flipped .mem-inner,.mem-card.matched .mem-inner{transform:rotateY(180deg)}
+.mem-front,.mem-back{position:absolute;inset:0;border-radius:16px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;font-size:2rem;border:2px solid var(--pale);box-shadow:0 4px 16px rgba(181,0,91,.1)}
+.mem-front{background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;font-size:1.5rem}
+.mem-back{background:#fff;transform:rotateY(180deg);border-color:var(--rose)}
+.mem-card.matched .mem-back{background:var(--pale);border-color:var(--pink);animation:matchPop .4s cubic-bezier(.4,2,.6,1)}
+@keyframes matchPop{from{transform:rotateY(180deg) scale(.9)}to{transform:rotateY(180deg) scale(1)}}
+.memory-stats{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.mem-stat{background:#fff;border:2px solid var(--pale);border-radius:20px;padding:12px 24px;text-align:center}
+.mem-stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--dp);display:block;font-style:italic}
+.mem-stat-lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--muted)}
+
+/* Scratch Card */
+.scratch-container{display:inline-block;position:relative;border-radius:28px;overflow:hidden;box-shadow:0 10px 40px rgba(181,0,91,.25);cursor:crosshair}
+.scratch-reveal{width:360px;height:200px;background:linear-gradient(135deg,var(--pale),#fff5f8);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px}
+.scratch-reveal .big-emoji{font-size:3.5rem;margin-bottom:10px}
+.scratch-reveal p{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dp);font-style:italic;text-align:center}
+.scratch-canvas{position:absolute;inset:0;cursor:crosshair}
+@media(max-width:400px){.scratch-reveal,.scratch-canvas{width:280px!important}}
+
+/* ═══════════════════════════════════
+   CHAPTER 7 — OUR STORY TIMELINE
+═══════════════════════════════════ */
+.timeline{position:relative;padding-bottom:20px}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--rose),var(--dp));transform:translateX(-50%);border-radius:4px}
+@media(max-width:620px){.tl-line{left:24px}}
+.tl-item{display:flex;align-items:center;gap:32px;margin-bottom:52px;position:relative}
+.tl-item:nth-child(even){flex-direction:row-reverse}
+@media(max-width:620px){.tl-item,.tl-item:nth-child(even){flex-direction:column;padding-left:56px;align-items:flex-start}}
+.tl-dot{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--dp));display:flex;align-items:center;justify-content:center;font-size:1.4rem;z-index:2;box-shadow:0 4px 18px var(--glow);flex-shrink:0;animation:pDot 2.5s ease-in-out infinite}
+@media(max-width:620px){.tl-dot{left:24px;top:20px}}
+@keyframes pDot{0%,100%{box-shadow:0 4px 18px var(--glow)}50%{box-shadow:0 4px 32px rgba(181,0,91,.7)}}
+.tl-card{flex:1;background:#fff;border-radius:24px;padding:26px 30px;box-shadow:0 6px 28px rgba(181,0,91,.1);border:2px solid var(--pale);transition:transform .3s,box-shadow .3s;max-width:380px}
+.tl-card:hover{transform:scale(1.03) translateY(-5px);box-shadow:0 16px 40px rgba(181,0,91,.22)}
+.tl-date{font-size:.72rem;text-transform:uppercase;letter-spacing:.15em;color:var(--pink);margin-bottom:6px;font-weight:700}
+.tl-card h3{font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--dp);margin-bottom:8px;font-style:italic}
+.tl-card p{color:var(--muted);font-size:.9rem;line-height:1.75}
+.tl-spacer{flex:1}
+
+/* ═══════════════════════════════════
+   CHAPTER 8 — WISH JAR + COUNTDOWN
+═══════════════════════════════════ */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:40px}
+@media(max-width:620px){.two-col{grid-template-columns:1fr}}
+.box-card{background:#fff;border-radius:32px;padding:36px 28px;box-shadow:0 8px 36px rgba(181,0,91,.1);border:2px solid var(--pale);text-align:center}
+.box-card h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dp);margin-bottom:8px;font-style:italic}
+.box-card p{color:var(--muted);font-size:.85rem;margin-bottom:20px}
+.jar-svg-wrap{display:inline-block;cursor:pointer;transition:transform .3s,filter .3s}
+.jar-svg-wrap:hover{transform:scale(1.08) rotate(-3deg);filter:drop-shadow(0 0 20px rgba(232,96,138,.7))}
+.jar-wishes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;max-height:130px;overflow-y:auto}
+.jar-wish{background:var(--pale);border:2px solid var(--rose);border-radius:50px;padding:6px 16px;font-family:'Playfair Display',serif;font-size:.9rem;color:var(--dp);animation:popIn .4s cubic-bezier(.4,2,.6,1) both;font-style:italic}
+@keyframes popIn{from{transform:scale(0) rotate(-10deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.countdown-boxes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.cnt-box{background:var(--pale);border:2px solid var(--rose);border-radius:18px;padding:18px 22px;min-width:80px;transition:transform .3s}
+.cnt-box:hover{transform:translateY(-5px) scale(1.08)}
+.cnt-num{font-family:'Playfair Display',serif;font-size:2.4rem;color:var(--dp);display:block;font-style:italic}
+.cnt-label{font-size:.65rem;text-transform:uppercase;letter-spacing:.15em;color:var(--pink);margin-top:3px;display:block}
+
+/* ═══════════════════════════════════
+   CHAPTER 9 — STAR MAP + REASONS
+═══════════════════════════════════ */
+.starmap-card{background:linear-gradient(135deg,#12040f,#200a1a);border-radius:32px;padding:40px;box-shadow:0 14px 56px rgba(0,0,0,.45);position:relative;overflow:hidden;text-align:center;margin-bottom:40px}
+#star-canvas{width:100%;max-height:260px;display:block;margin:0 auto;border-radius:12px}
+.starmap-label{font-family:'Playfair Display',serif;font-size:1.6rem;color:#fce4ec;margin-top:18px;font-style:italic;text-shadow:0 2px 14px rgba(232,96,138,.7)}
+.starmap-sub{color:#f8bbd0;font-size:.82rem;margin-top:6px;opacity:.65}
+.reasons{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.reason-card{background:#fff;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 4px 22px rgba(181,0,91,.1);border:2px solid var(--pale);transition:all .3s;position:relative;overflow:hidden}
+.reason-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--pale),transparent);opacity:0;transition:opacity .3s}
+.reason-card:hover::before{opacity:1}
+.reason-card:hover{transform:translateY(-8px);box-shadow:0 18px 44px rgba(181,0,91,.24);border-color:var(--rose)}
+.reason-icon{font-size:2.4rem;display:block;margin-bottom:12px;animation:wiggle 3.5s ease-in-out infinite}
+@keyframes wiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+.reason-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dp);margin-bottom:6px;font-style:italic}
+.reason-card p{color:var(--muted);font-size:.85rem;line-height:1.7}
+
+/* ═══════════════════════════════════
+   CHAPTER 10 — THE FINALE
+═══════════════════════════════════ */
+.finale-wrap{text-align:center;padding:20px 0}
+.finale-heart{font-size:6rem;display:block;animation:heartBeat 1.2s ease-in-out infinite;margin-bottom:28px}
+@keyframes heartBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.finale-h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,4.5rem);color:var(--dp);font-style:italic;line-height:1.15;margin-bottom:24px;text-shadow:0 4px 28px rgba(181,0,91,.2)}
+.finale-p{color:var(--muted);font-size:1.1rem;line-height:2;max-width:560px;margin:0 auto 44px}
+.promise-ribbon{display:inline-block;background:linear-gradient(135deg,var(--pink),var(--dp));color:#fff;font-family:'Playfair Display',serif;font-size:1.4rem;padding:18px 54px;border-radius:60px;box-shadow:0 10px 40px var(--glow);cursor:pointer;transition:transform .2s;font-style:italic;position:relative;animation:ribbonPulse 2.5s ease-in-out infinite}
+@keyframes ribbonPulse{0%,100%{box-shadow:0 10px 40px var(--glow)}50%{box-shadow:0 10px 64px rgba(181,0,91,.75)}}
+.promise-ribbon:hover{transform:scale(1.06) rotate(-1deg)}
+.promise-ribbon::before,.promise-ribbon::after{content:'✨';position:absolute;top:50%;transform:translateY(-50%);font-size:1.3rem;font-style:normal}
+.promise-ribbon::before{left:18px}.promise-ribbon::after{right:18px}
+.playlist{margin-top:56px;display:flex;flex-direction:column;gap:12px}
+.pl-item{background:#fff;border:2px solid var(--pale);border-radius:18px;padding:16px 24px;display:flex;align-items:center;gap:18px;box-shadow:0 4px 16px rgba(181,0,91,.08);transition:all .25s;cursor:pointer}
+.pl-item:hover{transform:translateX(8px);box-shadow:0 8px 30px rgba(181,0,91,.2);border-color:var(--rose)}
+.pl-num{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--rose);min-width:30px;font-style:italic}
+.pl-info{flex:1}
+.pl-title{font-weight:700;color:var(--text);font-size:.95rem}
+.pl-artist{font-size:.78rem;color:var(--pink);margin-top:2px}
+.pl-icon{font-size:1.7rem}
+.love-meter-box{background:#fff;border-radius:32px;padding:40px;box-shadow:0 8px 36px rgba(181,0,91,.12);border:2px solid var(--pale);text-align:center;margin-top:48px}
+.meter-heart-big{font-size:4.5rem;animation:heartBeat 1.4s ease-in-out infinite;display:block;margin-bottom:18px}
+.meter-bar-bg{background:var(--pale);border-radius:50px;height:20px;overflow:hidden;border:2px solid var(--rose);margin:18px 0}
+.meter-bar-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,#f8bbd0,var(--pink),var(--dp));width:0%;transition:width 2.2s cubic-bezier(.4,0,.2,1)}
+.meter-pct{font-family:'Playfair Display',serif;font-size:3.2rem;color:var(--dp);font-style:italic}
+.meter-lbl{color:var(--muted);font-size:.9rem;margin-top:6px}
+.emoji-strip-wrap{overflow:hidden;margin-top:48px;position:relative}
+.strip-track{display:flex;gap:14px;animation:scrollStrip 22s linear infinite;width:max-content}
+.emoji-strip-wrap:hover .strip-track{animation-play-state:paused}
+@keyframes scrollStrip{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.strip-item{width:140px;height:140px;border-radius:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:2.8rem;box-shadow:0 6px 20px rgba(181,0,91,.12);border:3px solid var(--pale);transition:transform .3s}
+.strip-item:hover{transform:scale(1.12) rotate(8deg)}
+.strip-item:nth-child(even){background:var(--pale)}.strip-item:nth-child(odd){background:#fff}
+.footer-love{margin-top:80px;text-align:center;padding:0 0 60px}
+.footer-heart-anim{font-size:3rem;display:block;margin-bottom:16px;animation:heartBeat 1.8s ease-in-out infinite}
+.footer-love p{color:var(--muted);line-height:1.9;font-size:.95rem}
+.footer-sig{font-family:'Playfair Display',serif;font-size:2rem;color:var(--dp);margin-top:12px;display:block;font-style:italic}
+
+/* ─── BINGO ─── */
+.bingo-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:400px;margin:0 auto 20px}
+.bingo-cell{aspect-ratio:1;background:#fff;border:2px solid var(--pale);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.7rem;cursor:pointer;transition:all .25s;box-shadow:0 3px 12px rgba(181,0,91,.08)}
+.bingo-cell:hover{transform:scale(1.12) rotate(5deg);border-color:var(--rose)}
+.bingo-cell.marked{background:var(--pale);border-color:var(--pink);transform:scale(.95)}
+.bingo-cell.bingo-win{background:linear-gradient(135deg,var(--rose),var(--dp));border-color:var(--dp);animation:matchPop .4s cubic-bezier(.4,2,.6,1) forwards}
+
+/* Click sparkle */
+@keyframes sparkle{0%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-150%) scale(2.2)}}
+</style>
+</head>
+<body>
+
+<div class="bg-layer">
+  <span>💕</span><span>🌸</span><span>💗</span><span>🌷</span>
+  <span>💖</span><span>🌸</span><span>💞</span><span>💕</span>
+  <span>🌺</span><span>💝</span><span>🌸</span><span>✨</span>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- LANDING -->
+<div id="landing">
+  <div class="envelope-scene" onclick="openSurprise()">
+    <svg viewBox="0 0 240 200" width="240" height="200" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="45" width="220" height="145" rx="16" fill="#f8bbd0"/>
+      <polygon points="10,190 120,118 230,190" fill="#f48fb1"/>
+      <polygon points="10,45 10,190 92,118" fill="#e91e8c" opacity=".6"/>
+      <polygon points="230,45 230,190 148,118" fill="#e91e8c" opacity=".6"/>
+      <polygon class="env-flap" points="10,45 230,45 120,120" fill="#b5005b"/>
+      <text x="95" y="96" font-size="42">💗</text>
+    </svg>
+  </div>
+  <h1 class="land-title">Something special for you 💕</h1>
+  <p class="land-sub">tap the envelope to begin your journey ✨</p>
+  <button class="open-btn" onclick="openSurprise()">Open my surprise 🎀</button>
+</div>
+
+<!-- PROGRESS NAV -->
+<nav id="progress-nav">
+  <div class="nav-topbar">
+    <span class="nav-title">💕 Your Surprise</span>
+    <div class="nav-current" id="nav-current" onclick="toggleNavPanel()">
+      <span class="nav-current-emoji" id="nav-cur-emoji">🌸</span>
+      <div class="nav-current-info">
+        <span class="nav-current-label" id="nav-cur-label">Chapter 1 of 10</span>
+        <span class="nav-current-name" id="nav-cur-name">Welcome</span>
+      </div>
+      <span class="nav-current-arrow" id="nav-arrow">▼</span>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" onclick="toggleNavPanel()" aria-label="Open chapter menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="progress-bar-outer"><div class="progress-bar-fill" id="progress-fill"></div></div>
+  <div id="nav-panel">
+    <div class="nav-grid" id="nav-chapters"></div>
+  </div>
+</nav>
+
+<!-- POPUP -->
+<div class="popup-overlay" id="popup">
+  <div class="popup">
+    <span class="popup-emoji">🎉</span>
+    <h2>My secret promise to you</h2>
+    <p>I promise to be your partner in every adventure, your shelter in every storm, and your biggest cheerleader through it all. You are my forever and always, no matter what. 💕</p>
+    <button class="popup-close" onclick="closePopup()">Aww, I love you! 🥹</button>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <img class="lb-img" id="lb-img" src="" alt="">
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ═══ CHAPTERS ROOT ═══ -->
+<div id="chapters-root">
+
+<!-- ────────────────────────────────
+     CHAPTER 1 — WELCOME
+──────────────────────────────────── -->
+<div class="chapter active" id="ch-1">
+  <div class="chapter-inner">
+    <div class="hero-wrap">
+      <div class="chapter-label">✦ Chapter 1 · The Beginning ✦</div>
+      <div class="hero-ring">💗</div>
+      <h1 class="hero-h1">You are so deeply<br>loved & adored</h1>
+      <p class="hero-p">I built this little pink world just for you — ten chapters of love, fun, and surprises. Take your time, enjoy every page, and know that every word here comes straight from my heart. 🌸</p>
+      <div class="hero-cards">
+        <div class="h-card"><span class="h-card-icon">📖</span><h3>10 Chapters</h3><p>A full journey through everything I want you to feel and know.</p></div>
+        <div class="h-card"><span class="h-card-icon">🎯</span><h3>Challenges</h3><p>Word puzzles, memory games, a quiz and more — can you beat them all?</p></div>
+        <div class="h-card"><span class="h-card-icon">💌</span><h3>Surprises</h3><p>Hidden messages, secret promises, and a wish jar waiting for you.</p></div>
+      </div>
+    </div>
+    <div class="ch-footer">
+      <span class="ch-badge">Chapter 1 of 10</span>
+      <button class="ch-btn" onclick="goChapter(2)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 2 — GALLERY
+──────────────────────────────────── -->
+<div class="chapter" id="ch-2">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 2 · Our Sweetest Moments ✦</div>
+    <h2 class="sec-title">Our sweetest moments 📸</h2>
+    <p class="sec-sub">Click any photo to see it up close</p>
+    <div class="gallery-masonry">
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/love99a/400/320" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">So beautiful 🌹</span></div></div>
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/pink22b/400/260" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">Always smiling 😊</span></div></div>
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/blossom55c/400/380" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">Pure magic ✨</span></div></div>
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/sweet77d/400/300" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">Sweetest times 🍓</span></div></div>
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/flower44e/400/280" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">Fields of love 🌸</span></div></div>
+      <div class="gal-item" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/rose88f/400/340" loading="lazy" alt=""><div class="gal-overlay"><span class="gal-label">Golden moments 🌅</span></div></div>
+    </div>
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--dp);text-align:center;margin-bottom:24px;font-style:italic">Pinned memories 📌</h3>
+    <div class="polaroid-row">
+      <div class="polaroid" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/pol1a/300/300" alt=""><span class="pol-cap">Day 1 💕</span></div>
+      <div class="polaroid" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/pol2b/300/300" alt=""><span class="pol-cap">Our spot 🌸</span></div>
+      <div class="polaroid" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/pol3c/300/300" alt=""><span class="pol-cap">So happy 😄</span></div>
+      <div class="polaroid" onclick="openLightbox(this)"><img src="https://picsum.photos/seed/pol4d/300/300" alt=""><span class="pol-cap">Forever 💗</span></div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(1)">← Back</button>
+      <span class="ch-badge">Chapter 2 of 10</span>
+      <button class="ch-btn" onclick="goChapter(3)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 3 — WORD SCRAMBLE
+──────────────────────────────────── -->
+<div class="chapter" id="ch-3">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 3 · The Word Challenge ✦</div>
+    <h2 class="sec-title">Word Scramble 💬</h2>
+    <p class="sec-sub">Unscramble these love words — click letters to build your answer!</p>
+    <div class="scramble-wrap" id="scramble-wrap">
+      <div class="scramble-word" id="scramble-display">?</div>
+      <div class="scramble-hint" id="scramble-hint"></div>
+      <div class="answer-row" id="answer-row"></div>
+      <div class="letter-tiles" id="letter-tiles"></div>
+      <div class="scramble-actions">
+        <button class="s-btn outline" onclick="clearAnswer()">Clear ✕</button>
+        <button class="s-btn" onclick="checkScramble()">Check ✓</button>
+        <button class="s-btn outline" onclick="skipWord()">Skip →</button>
+      </div>
+      <div class="scramble-feedback" id="scramble-feedback"></div>
+    </div>
+    <div class="scramble-score-row">
+      <div class="sc-chip" id="sc-solved">✅ Solved: 0</div>
+      <div class="sc-chip" id="sc-skipped">⏭ Skipped: 0</div>
+      <div class="sc-chip" id="sc-left">📝 Left: 8</div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(2)">← Back</button>
+      <span class="ch-badge">Chapter 3 of 10</span>
+      <button class="ch-btn" onclick="goChapter(4)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 4 — LOVE LETTER
+──────────────────────────────────── -->
+<div class="chapter" id="ch-4">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 4 · A Letter For You ✦</div>
+    <h2 class="sec-title">A letter for you 💌</h2>
+    <p class="sec-sub">Written with every ounce of love I have</p>
+    <div class="letter">
+      <div class="letter-lines"></div>
+      <p>My dearest love,</p>
+      <p>I made this little corner of the internet just for you — because you deserve to feel deeply adored not just today, but every single ordinary Tuesday, every sleepy Saturday morning, every moment in between.</p>
+      <p>You are my favourite adventure. You are my calmest safe place. You are the reason I smile at random moments, the reason I look forward to waking up. Thank you for being so undeniably, wonderfully you.</p>
+      <p>Thank you for every laugh, every deep 2am conversation, every comfortable silence, every time you reached for my hand without me having to ask. I wouldn't trade a single second of any of it.</p>
+      <p>You deserve all the love songs ever written, all the flowers in every garden, all the sunsets painting every sky. And I will spend forever making absolutely sure you feel every bit of it. 🌸</p>
+      <p>Forever yours,</p>
+      <span class="letter-sig">With every heartbeat 💕</span>
+      <div class="letter-deco">🌹</div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(3)">← Back</button>
+      <span class="ch-badge">Chapter 4 of 10</span>
+      <button class="ch-btn" onclick="goChapter(5)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 5 — QUIZ
+──────────────────────────────────── -->
+<div class="chapter" id="ch-5">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 5 · The Big Quiz ✦</div>
+    <h2 class="sec-title">How well do you know me? 🎯</h2>
+    <p class="sec-sub">7 questions — choose carefully, there's no going back!</p>
+    <div class="quiz-header">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quiz-pfill" style="width:0%"></div></div>
+      <div class="quiz-score-badge" id="quiz-score-badge">Score: 0</div>
+    </div>
+    <div class="quiz-card" id="quiz-card">
+      <div class="quiz-qnum" id="quiz-qnum">Question 1 of 7</div>
+      <div class="quiz-q" id="quiz-q">Loading…</div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-feedback"></div>
+      <button class="ch-btn quiz-next" id="quiz-next" onclick="nextQuestion()" style="margin-top:20px;display:none">Next →</button>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(4)">← Back</button>
+      <span class="ch-badge">Chapter 5 of 10</span>
+      <button class="ch-btn" onclick="goChapter(6)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 6 — GAMES
+──────────────────────────────────── -->
+<div class="chapter" id="ch-6">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 6 · Play With Me ✦</div>
+    <h2 class="sec-title">Let's play! 🎲</h2>
+    <p class="sec-sub">Memory match + scratch card — how lucky are you?</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dp);text-align:center;margin-bottom:10px;font-style:italic">Memory Match 🃏</h3>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:20px">Find all 8 matching pairs!</p>
+    <div class="memory-stats">
+      <div class="mem-stat"><span class="mem-stat-num" id="mem-moves">0</span><span class="mem-stat-lbl">Moves</span></div>
+      <div class="mem-stat"><span class="mem-stat-num" id="mem-pairs">0/8</span><span class="mem-stat-lbl">Pairs</span></div>
+      <div class="mem-stat"><span class="mem-stat-num" id="mem-time">0:00</span><span class="mem-stat-lbl">Time</span></div>
+    </div>
+    <div class="memory-grid" id="memory-grid"></div>
+    <div style="text-align:center;margin-bottom:48px">
+      <button class="ch-btn" onclick="initMemory()">Restart 🔄</button>
+    </div>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dp);text-align:center;margin-bottom:10px;font-style:italic">Scratch & Reveal 🎰</h3>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:20px">Scratch away to find your message!</p>
+    <div style="text-align:center;margin-bottom:8px">
+      <div class="scratch-container">
+        <div class="scratch-reveal">
+          <span class="big-emoji">💖</span>
+          <p>You are my greatest adventure and my safest place on Earth!</p>
+        </div>
+        <canvas class="scratch-canvas" id="scratch-canvas" width="360" height="200"></canvas>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--muted);font-size:.82rem;margin-bottom:48px;margin-top:10px">✨ scratch scratch scratch ✨</p>
+
+    <h3 style="font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--dp);text-align:center;margin-bottom:10px;font-style:italic">Love Bingo 🎲</h3>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:20px">Tap every emoji that feels like us — get 5 in a row for BINGO!</p>
+    <div class="bingo-grid" id="bingo-grid"></div>
+    <div style="text-align:center">
+      <button class="ch-btn" onclick="checkBingo()" style="margin-right:10px">Check bingo ✨</button>
+      <button class="ch-btn ghost" onclick="initBingo()">Reset</button>
+    </div>
+    <div style="text-align:center;margin-top:14px;font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--dp);font-style:italic;min-height:34px" id="bingo-msg"></div>
+
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(5)">← Back</button>
+      <span class="ch-badge">Chapter 6 of 10</span>
+      <button class="ch-btn" onclick="goChapter(7)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 7 — TIMELINE
+──────────────────────────────────── -->
+<div class="chapter" id="ch-7">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 7 · Our Story ✦</div>
+    <h2 class="sec-title">Our story so far 🗺️</h2>
+    <p class="sec-sub">Every chapter of us, told with love</p>
+    <div class="timeline">
+      <div class="tl-line"></div>
+      <div class="tl-item">
+        <div class="tl-card"><div class="tl-date">THE BEGINNING</div><h3>The day we met ✨</h3><p>A single moment that changed everything. I didn't know it yet, but you were about to become the best part of my whole life.</p></div>
+        <div class="tl-dot">🌱</div>
+        <div class="tl-spacer"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot">💬</div>
+        <div class="tl-card"><div class="tl-date">GETTING CLOSER</div><h3>Our first real talk 🌙</h3><p>That conversation that lasted for hours. I knew then that I never, ever wanted to stop talking to you.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-card"><div class="tl-date">THE SPARK</div><h3>When I knew 💗</h3><p>One ordinary moment — and suddenly I knew. You were someone extraordinary, and I was the luckiest person in the world.</p></div>
+        <div class="tl-dot">💡</div>
+        <div class="tl-spacer"></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-spacer"></div>
+        <div class="tl-dot">🌸</div>
+        <div class="tl-card"><div class="tl-date">GROWING TOGETHER</div><h3>All the little moments 🌷</h3><p>Every silly joke, every shared meal, every long walk. The everyday magic that I collect like treasures.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-card"><div class="tl-date">RIGHT NOW</div><h3>Today & always 💞</h3><p>We're here, together, writing the most beautiful story. And I cannot wait to keep turning the pages with you.</p></div>
+        <div class="tl-dot">💫</div>
+        <div class="tl-spacer"></div>
+      </div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(6)">← Back</button>
+      <span class="ch-badge">Chapter 7 of 10</span>
+      <button class="ch-btn" onclick="goChapter(8)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 8 — WISH JAR + COUNTDOWN
+──────────────────────────────────── -->
+<div class="chapter" id="ch-8">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 8 · Wishes & Time ✦</div>
+    <h2 class="sec-title">Wishes & our countdown ⏳</h2>
+    <p class="sec-sub">Dreams for us + every second we've shared</p>
+    <div class="two-col">
+      <div class="box-card">
+        <h3>Wish Jar 🫙</h3>
+        <p>Click the jar to pull out a sweet wish for us!</p>
+        <div class="jar-svg-wrap" onclick="pullWish()">
+          <svg viewBox="0 0 160 200" width="140" height="175" xmlns="http://www.w3.org/2000/svg">
+            <rect x="44" y="16" width="72" height="20" rx="8" fill="#f48fb1"/>
+            <rect x="50" y="10" width="60" height="14" rx="6" fill="#f06292"/>
+            <path d="M36,34 Q26,54 26,90 Q26,165 80,170 Q134,165 134,90 Q134,54 124,34 Z" fill="#fff0f5" stroke="#f8bbd0" stroke-width="3"/>
+            <ellipse cx="60" cy="72" rx="9" ry="27" fill="white" opacity=".45"/>
+            <text x="56" y="100" font-size="22" opacity=".4">💕</text>
+            <text x="80" y="128" font-size="16" opacity=".35">🌸</text>
+            <text x="67" y="150" font-size="18" opacity=".3">💗</text>
+          </svg>
+        </div>
+        <div class="jar-wishes" id="jar-list"></div>
+        <button class="ch-btn" style="margin-top:14px" onclick="pullWish()">Pull a wish 🌸</button>
+      </div>
+      <div class="box-card">
+        <h3>Together since… 💕</h3>
+        <p>Every second counted, every moment treasured</p>
+        <div class="countdown-boxes">
+          <div class="cnt-box"><span class="cnt-num" id="cd-days">000</span><span class="cnt-label">Days</span></div>
+          <div class="cnt-box"><span class="cnt-num" id="cd-hours">00</span><span class="cnt-label">Hours</span></div>
+          <div class="cnt-box"><span class="cnt-num" id="cd-mins">00</span><span class="cnt-label">Mins</span></div>
+          <div class="cnt-box"><span class="cnt-num" id="cd-secs">00</span><span class="cnt-label">Secs</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(7)">← Back</button>
+      <span class="ch-badge">Chapter 8 of 10</span>
+      <button class="ch-btn" onclick="goChapter(9)">Next Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 9 — STAR MAP + REASONS
+──────────────────────────────────── -->
+<div class="chapter" id="ch-9">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 9 · Written In The Stars ✦</div>
+    <h2 class="sec-title">Our stars ✨</h2>
+    <p class="sec-sub">Some things are written in the stars</p>
+    <div class="starmap-card">
+      <canvas id="star-canvas" height="260"></canvas>
+      <p class="starmap-label">The night sky when we found each other 🌙</p>
+      <p class="starmap-sub">Some things are simply meant to be 💕</p>
+    </div>
+    <h2 class="sec-title" style="margin-top:56px">Reasons I love you 💝</h2>
+    <p class="sec-sub">An incomplete list — there are truly too many</p>
+    <div class="reasons">
+      <div class="reason-card"><span class="reason-icon">😂</span><h3>Your laugh</h3><p>The absolute best sound I've ever heard. I could listen to it forever.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:.4s">🌙</span><h3>Your soul</h3><p>Deep, kind, and glowing even in the darkest of nights.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:.8s">🤗</span><h3>Your hugs</h3><p>Every hug feels like coming home after the longest journey.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:1.2s">🧠</span><h3>Your mind</h3><p>Smart, creative, and always surprising me in the best ways.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:1.6s">💪</span><h3>Your strength</h3><p>You carry so much yet still shine so brightly — truly inspiring.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:2s">🌈</span><h3>Your presence</h3><p>You make every ordinary moment feel extraordinary and magical.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:2.4s">☕</span><h3>Your quirks</h3><p>Every little imperfection that makes you perfectly, wonderfully you.</p></div>
+      <div class="reason-card"><span class="reason-icon" style="animation-delay:2.8s">🕊️</span><h3>Your heart</h3><p>The biggest, warmest, most generous heart I have ever known.</p></div>
+    </div>
+    <div class="ch-footer">
+      <button class="ch-btn ghost" onclick="goChapter(8)">← Back</button>
+      <span class="ch-badge">Chapter 9 of 10</span>
+      <button class="ch-btn" onclick="goChapter(10)">Final Chapter →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────────────────────────
+     CHAPTER 10 — THE FINALE
+──────────────────────────────────── -->
+<div class="chapter" id="ch-10">
+  <div class="chapter-inner">
+    <div class="chapter-label">✦ Chapter 10 · The Finale ✦</div>
+    <div class="finale-wrap">
+      <span class="finale-heart">💕</span>
+      <h1 class="finale-h1">You are my<br>favourite everything</h1>
+      <p class="finale-p">You made it to the last chapter — and just like in our story, I hope you know this is not an ending. It's a forever. Thank you for being you, for letting me love you, and for loving me back. You are my whole world. 🌍</p>
+      <div class="promise-ribbon" onclick="showPopup()">Click for my secret promise to you 💗</div>
+
+      <div class="love-meter-box">
+        <span class="meter-heart-big">💗</span>
+        <p style="color:var(--muted);font-size:.9rem">How much do I love you?</p>
+        <div class="meter-bar-bg"><div class="meter-bar-fill" id="meter-fill"></div></div>
+        <div class="meter-pct" id="meter-pct">0%</div>
+        <div class="meter-lbl" id="meter-lbl">Click to measure…</div>
+        <button class="ch-btn" style="margin-top:18px" onclick="runMeter()">Measure my love 💕</button>
+      </div>
+
+      <div class="playlist">
+        <h3 style="font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--dp);text-align:center;margin-bottom:8px;font-style:italic">Songs that remind me of you 🎵</h3>
+        <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:24px">Every lyric makes me think of you</p>
+        <div class="pl-item" onclick="showToast('Now playing in your heart 🎵💕')"><span class="pl-num">01</span><div class="pl-info"><div class="pl-title">Can't Help Falling in Love</div><div class="pl-artist">Elvis Presley · Timeless 🌸</div></div><span class="pl-icon">🎶</span></div>
+        <div class="pl-item" onclick="showToast('This one always makes me think of you ✨')"><span class="pl-num">02</span><div class="pl-info"><div class="pl-title">Perfect</div><div class="pl-artist">Ed Sheeran · You are 💕</div></div><span class="pl-icon">🌹</span></div>
+        <div class="pl-item" onclick="showToast('Every lyric is true 💗')"><span class="pl-num">03</span><div class="pl-info"><div class="pl-title">All of Me</div><div class="pl-artist">John Legend · Completely yours</div></div><span class="pl-icon">🎸</span></div>
+        <div class="pl-item" onclick="showToast('Dancing with you someday 🌷')"><span class="pl-num">04</span><div class="pl-info"><div class="pl-title">A Thousand Years</div><div class="pl-artist">Christina Perri · Forever 💖</div></div><span class="pl-icon">🌷</span></div>
+        <div class="pl-item" onclick="showToast('Just like magic 🌸')"><span class="pl-num">05</span><div class="pl-info"><div class="pl-title">Lucky</div><div class="pl-artist">Jason Mraz · That's us 💞</div></div><span class="pl-icon">🍀</span></div>
+      </div>
+
+      <div class="emoji-strip-wrap" style="margin-top:56px">
+        <div class="strip-track" id="strip"></div>
+      </div>
+
+      <div class="footer-love">
+        <span class="footer-heart-anim">💕</span>
+        <p>Made with every ounce of love I have</p>
+        <p>You are my favourite thing in the entire universe 🌍</p>
+        <span class="footer-sig">Always & forever yours 💗</span>
+      </div>
+    </div>
+    <div class="ch-footer" style="justify-content:flex-start">
+      <button class="ch-btn ghost" onclick="goChapter(9)">← Back</button>
+      <span class="ch-badge" style="margin-left:auto">The End… and the beginning 💕</span>
+    </div>
+  </div>
+</div>
+
+</div><!-- /#chapters-root -->
+
+<script>
+/* ═══════════ STATE ═══════════ */
+let currentChapter = 1;
+const TOTAL_CHAPTERS = 10;
+const chapterEmojis = ['🌸','📸','💬','💌','🎯','🎲','🗺️','🫙','✨','💕'];
+const chapterTitles = ['Welcome','Gallery','Word Game','Love Letter','Quiz','Games','Our Story','Wishes','Stars & Reasons','Finale'];
+
+/* ═══════════ OPEN ═══════════ */
+function openSurprise(){
+  document.getElementById('landing').classList.add('hide');
+  setTimeout(()=>{
+    document.getElementById('landing').style.display='none';
+    document.getElementById('chapters-root').style.display='block';
+    document.getElementById('progress-nav').style.display='flex';
+    buildNav();
+    goChapter(1,true);
+    initScratch();initStarMap();initQuiz();initBingo();initMemory();initScramble();initStrip();initCountdown();
+  },1000);
+  launchConfetti(150);
+}
+
+/* ═══════════ NAV ═══════════ */
+let navOpen = false;
+function buildNav(){
+  const c=document.getElementById('nav-chapters');c.innerHTML='';
+  for(let i=1;i<=TOTAL_CHAPTERS;i++){
+    const item=document.createElement('div');
+    item.className='nav-item'+(i===1?' active':'');
+    item.id=`nav-item-${i}`;
+    item.onclick=()=>{goChapter(i);closeNavPanel()};
+    item.innerHTML=`
+      <div class="nav-item-num">${chapterEmojis[i-1]}</div>
+      <div class="nav-item-text">
+        <span class="nav-item-ch">Ch. ${i}</span>
+        <span class="nav-item-name">${chapterTitles[i-1]}</span>
+      </div>`;
+    c.appendChild(item);
+  }
+  updateProgress(1);
+}
+function toggleNavPanel(){
+  navOpen=!navOpen;
+  document.getElementById('nav-panel').classList.toggle('open',navOpen);
+  document.getElementById('nav-hamburger').classList.toggle('open',navOpen);
+  document.getElementById('nav-arrow').classList.toggle('open',navOpen);
+}
+function closeNavPanel(){
+  navOpen=false;
+  document.getElementById('nav-panel').classList.remove('open');
+  document.getElementById('nav-hamburger').classList.remove('open');
+  document.getElementById('nav-arrow').classList.remove('open');
+}
+function updateProgress(n){
+  document.querySelectorAll('.nav-item').forEach((d,i)=>{
+    d.className='nav-item'+(i+1===n?' active':i+1<n?' done':'');
+  });
+  document.getElementById('progress-fill').style.width=((n-1)/(TOTAL_CHAPTERS-1)*100)+'%';
+  document.getElementById('nav-cur-emoji').textContent=chapterEmojis[n-1];
+  document.getElementById('nav-cur-label').textContent=`Chapter ${n} of ${TOTAL_CHAPTERS}`;
+  document.getElementById('nav-cur-name').textContent=chapterTitles[n-1];
+}
+
+/* ═══════════ CHAPTER NAV ═══════════ */
+function goChapter(n,instant){
+  if(n<1||n>TOTAL_CHAPTERS)return;
+  document.querySelectorAll('.chapter').forEach(c=>{c.classList.remove('active');c.style.display='none'});
+  const ch=document.getElementById(`ch-${n}`);
+  ch.style.display='block';
+  if(!instant)setTimeout(()=>ch.classList.add('active'),10);
+  else ch.classList.add('active');
+  currentChapter=n;
+  updateProgress(n);
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(n===TOTAL_CHAPTERS)launchConfetti(100);
+  if(n===10)setTimeout(runMeter,1200);
+}
+
+/* ═══════════ CONFETTI ═══════════ */
+function launchConfetti(count=120){
+  const canvas=document.getElementById('confetti-canvas');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;canvas.height=window.innerHeight;
+  const shapes=['❤️','🌸','✨','💕','🌷','💖','🎀','🌺'];
+  const particles=Array.from({length:count},()=>({
+    x:Math.random()*canvas.width,y:-20,
+    vx:(Math.random()-.5)*6,vy:Math.random()*4+2,
+    rot:Math.random()*360,rotV:(Math.random()-.5)*10,
+    size:Math.random()*14+8,
+    shape:shapes[Math.floor(Math.random()*shapes.length)],
+    life:1,decay:Math.random()*.005+.003
+  }));
+  let active=true;setTimeout(()=>active=false,4500);
+  (function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{if(p.life<=0)return;p.x+=p.vx;p.y+=p.vy;p.rot+=p.rotV;p.life-=p.decay;ctx.globalAlpha=p.life;ctx.font=`${p.size}px serif`;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot*Math.PI/180);ctx.fillText(p.shape,0,0);ctx.restore()});
+    ctx.globalAlpha=1;
+    if(active||particles.some(p=>p.life>0))requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,canvas.width,canvas.height);
+  })();
+}
+
+/* ═══════════ POPUP / LIGHTBOX / TOAST ═══════════ */
+function showPopup(){document.getElementById('popup').classList.add('show');launchConfetti(80)}
+function closePopup(){document.getElementById('popup').classList.remove('show')}
+function openLightbox(el){const img=el.querySelector('img');if(!img)return;document.getElementById('lb-img').src=img.src;document.getElementById('lightbox').classList.add('show')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+let toastT;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ═══════════ WORD SCRAMBLE ═══════════ */
+const scrambleWords=[
+  {word:'FOREVER',hint:'How long I want us to be together 💕'},
+  {word:'DARLING',hint:'What you are to me always 🌸'},
+  {word:'SUNSHINE',hint:'What you bring into my life ☀️'},
+  {word:'CHERISH',hint:'What I do with every moment with you 💗'},
+  {word:'TENDER',hint:'How I feel around you 🌷'},
+  {word:'MAGICAL',hint:'What being with you feels like ✨'},
+  {word:'ADORE',hint:'How I feel about you, endlessly 💖'},
+  {word:'BLOSSOM',hint:'What love does when you care for it 🌸'},
+];
+let scrambleIdx=0,scrambleSelected=[],scrambleSolved=0,scrambleSkipped=0;
+let availableScramble=[...scrambleWords].sort(()=>Math.random()-.5);
+
+function initScramble(){availableScramble=[...scrambleWords].sort(()=>Math.random()-.5);scrambleIdx=0;scrambleSolved=0;scrambleSkipped=0;renderScramble()}
+function renderScramble(){
+  if(scrambleIdx>=availableScramble.length){
+    document.getElementById('scramble-wrap').innerHTML=`<div style="text-align:center;padding:30px"><div style="font-size:3.5rem;margin-bottom:16px">🎉</div><div style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--dp);font-style:italic">All done!</div><p style="color:var(--muted);margin-top:10px">You solved ${scrambleSolved} and skipped ${scrambleSkipped}!</p><button class="s-btn" onclick="initScramble()" style="margin-top:20px">Play again 🔄</button></div>`;
+    if(scrambleSolved>=5)launchConfetti(100);return;
+  }
+  const w=availableScramble[scrambleIdx];
+  scrambleSelected=[];
+  const letters=w.word.split('').sort(()=>Math.random()-.5);
+  document.getElementById('scramble-display').textContent=`"${w.hint.split(' ').slice(0,3).join(' ')}…"`;
+  document.getElementById('scramble-hint').textContent=`Hint: ${w.hint} (${w.word.length} letters)`;
+  document.getElementById('scramble-feedback').textContent='';
+  renderAnswerRow(w.word.length);
+  renderTiles(letters,w.word.length);
+  updateScrambleStats();
+}
+function renderTiles(letters,len){
+  const c=document.getElementById('letter-tiles');c.innerHTML='';
+  letters.forEach((l,i)=>{
+    const tile=document.createElement('button');tile.className='tile';tile.textContent=l;tile.dataset.idx=i;
+    tile.onclick=()=>selectTile(tile,l,len);c.appendChild(tile);
+  });
+}
+function renderAnswerRow(len){
+  const r=document.getElementById('answer-row');r.innerHTML='';
+  for(let i=0;i<len;i++){const s=document.createElement('div');s.className='ans-slot';s.dataset.pos=i;r.appendChild(s);}
+}
+function selectTile(tile,letter,len){
+  if(tile.classList.contains('selected'))return;
+  if(scrambleSelected.length>=len)return;
+  tile.classList.add('selected');
+  scrambleSelected.push({letter,tile});
+  const slots=document.querySelectorAll('.ans-slot');
+  const slot=slots[scrambleSelected.length-1];
+  if(slot){slot.textContent=letter;slot.classList.add('filled');}
+  if(scrambleSelected.length===len)setTimeout(()=>checkScramble(),300);
+}
+function clearAnswer(){
+  scrambleSelected.forEach(s=>s.tile.classList.remove('selected'));
+  scrambleSelected=[];
+  document.querySelectorAll('.ans-slot').forEach(s=>{s.textContent='';s.classList.remove('filled','correct','wrong')});
+  document.getElementById('scramble-feedback').textContent='';
+}
+function checkScramble(){
+  const w=availableScramble[scrambleIdx];
+  const ans=scrambleSelected.map(s=>s.letter).join('');
+  const slots=document.querySelectorAll('.ans-slot');
+  const fb=document.getElementById('scramble-feedback');
+  if(ans===w.word){
+    slots.forEach(s=>s.classList.add('correct'));fb.textContent='✅ Correct! You\'re brilliant! 💖';
+    scrambleSolved++;launchConfetti(60);showToast('🎉 Correct!');
+    setTimeout(()=>{scrambleIdx++;renderScramble()},1800);
+  } else {
+    slots.forEach(s=>s.classList.add('wrong'));fb.textContent='💗 Not quite — try again!';
+    setTimeout(()=>{slots.forEach(s=>s.classList.remove('wrong'));clearAnswer()},900);
+  }
+  updateScrambleStats();
+}
+function skipWord(){scrambleSkipped++;scrambleIdx++;renderScramble();showToast('Skipped! ⏭')}
+function updateScrambleStats(){
+  document.getElementById('sc-solved').textContent=`✅ Solved: ${scrambleSolved}`;
+  document.getElementById('sc-skipped').textContent=`⏭ Skipped: ${scrambleSkipped}`;
+  document.getElementById('sc-left').textContent=`📝 Left: ${Math.max(0,availableScramble.length-scrambleIdx)}`;
+}
+
+/* ═══════════ QUIZ ═══════════ */
+const quizData=[
+  {q:'What is the first thing I notice about you every single time?',opts:['Your eyes lighting up','Everything at once — I can\'t pick just one','Your smile arriving before you do','Your laugh from across the room'],ans:1,fb:'Because every single part of you catches my attention 💕'},
+  {q:'When I imagine the future, who is always in it?',opts:['My career goals','My family','You — every single version of the future','A house with a garden'],ans:2,fb:'Every future I imagine, you are there 🌸'},
+  {q:'What would I give up for you?',opts:['My favorite snack','A lot, but not everything','Anything and everything in a heartbeat','Just my weekends'],ans:2,fb:'Anything and everything, without hesitation 💗'},
+  {q:'How do I feel when you\'re not around?',opts:['Productive and focused','A little quieter inside','Like something is missing from the air I breathe','Fine, honestly'],ans:2,fb:'Like something essential is missing 💞'},
+  {q:'What kind of love do I want to give you?',opts:['The comfortable kind','The grand gesture kind','The quiet, steady, showing-up-every-day kind','The spontaneous adventure kind'],ans:2,fb:'Quiet, steady, and absolutely unwavering 🌷'},
+  {q:'What do you mean to me?',opts:['A lot, genuinely','My favorite person','My whole world and then some','There are no words big enough'],ans:3,fb:'There are truly no words big enough 💖'},
+  {q:'If I could tell you one thing every day, what would it be?',opts:['You are beautiful','I\'m proud of you','You are so loved — more than you know','I\'m grateful for you'],ans:1,fb:'You are loved — every single day, without exception 💕'},
+];
+let qIdx=0,score=0;
+function initQuiz(){qIdx=0;score=0;renderQ()}
+function renderQ(){
+  if(qIdx>=quizData.length){
+    document.getElementById('quiz-card').innerHTML=`<div class="quiz-end"><div class="quiz-end-score">${score}/${quizData.length}</div><div class="quiz-end-msg">You know my heart so well! 💕</div><button class="ch-btn" style="margin-top:20px" onclick="initQuiz()">Play again 🔄</button></div>`;
+    launchConfetti(100);return;
+  }
+  const q=quizData[qIdx];
+  document.getElementById('quiz-pfill').style.width=`${(qIdx/quizData.length)*100}%`;
+  document.getElementById('quiz-score-badge').textContent=`Score: ${score}`;
+  document.getElementById('quiz-qnum').textContent=`Question ${qIdx+1} of ${quizData.length}`;
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-feedback').className='quiz-feedback';
+  document.getElementById('quiz-next').style.display='none';
+  document.getElementById('quiz-opts').innerHTML=q.opts.map((o,i)=>`<button class="quiz-opt" onclick="answerQ(${i})">${o}</button>`).join('');
+}
+function answerQ(i){
+  const q=quizData[qIdx];
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.disabled=true);
+  document.querySelectorAll('.quiz-opt')[i].classList.add(i===q.ans?'correct':'wrong');
+  if(i!==q.ans)document.querySelectorAll('.quiz-opt')[q.ans].classList.add('correct');
+  else score++;
+  const fb=document.getElementById('quiz-feedback');
+  fb.textContent=(i===q.ans?'✅ ':'💗 Actually… ')+q.fb;
+  fb.classList.add('show');
+  document.getElementById('quiz-next').style.display='inline-block';
+  if(i===q.ans)launchConfetti(40);
+}
+function nextQuestion(){qIdx++;renderQ()}
+
+/* ═══════════ MEMORY MATCH ═══════════ */
+const memEmojis=['💕','🌸','💗','🌷','✨','💖','🎀','🌺'];
+let memFlipped=[],memMatched=0,memMoves=0,memTimer=null,memSeconds=0,memLocked=false;
+function initMemory(){
+  clearInterval(memTimer);memFlipped=[];memMatched=0;memMoves=0;memSeconds=0;memLocked=false;
+  document.getElementById('mem-moves').textContent='0';
+  document.getElementById('mem-pairs').textContent='0/8';
+  document.getElementById('mem-time').textContent='0:00';
+  const cards=[...memEmojis,...memEmojis].sort(()=>Math.random()-.5);
+  const grid=document.getElementById('memory-grid');grid.innerHTML='';
+  cards.forEach((e,i)=>{
+    const card=document.createElement('div');card.className='mem-card';card.dataset.emoji=e;card.dataset.idx=i;
+    card.innerHTML=`<div class="mem-inner"><div class="mem-front">💗</div><div class="mem-back">${e}</div></div>`;
+    card.onclick=()=>flipCard(card);grid.appendChild(card);
+  });
+}
+function flipCard(card){
+  if(memLocked||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+  if(!memTimer)memTimer=setInterval(()=>{memSeconds++;const m=Math.floor(memSeconds/60),s=memSeconds%60;document.getElementById('mem-time').textContent=`${m}:${String(s).padStart(2,'0')}`;},1000);
+  card.classList.add('flipped');memFlipped.push(card);
+  if(memFlipped.length===2){
+    memMoves++;document.getElementById('mem-moves').textContent=memMoves;memLocked=true;
+    setTimeout(()=>{
+      const[a,b]=memFlipped;
+      if(a.dataset.emoji===b.dataset.emoji){
+        a.classList.add('matched');b.classList.add('matched');memMatched++;
+        document.getElementById('mem-pairs').textContent=`${memMatched}/8`;
+        if(memMatched===8){clearInterval(memTimer);showToast(`🎉 Done in ${memMoves} moves & ${memSeconds}s!`);launchConfetti(80)}
+      } else {a.classList.remove('flipped');b.classList.remove('flipped')}
+      memFlipped=[];memLocked=false;
+    },900);
+  }
+}
+
+/* ═══════════ SCRATCH ═══════════ */
+function initScratch(){
+  const canvas=document.getElementById('scratch-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,360,200);
+  g.addColorStop(0,'#f48fb1');g.addColorStop(.5,'#e8608a');g.addColorStop(1,'#b5005b');
+  ctx.fillStyle=g;ctx.fillRect(0,0,360,200);
+  ctx.fillStyle='rgba(255,255,255,.3)';ctx.font='bold 18px Quicksand';ctx.textAlign='center';
+  ctx.fillText('✦ Scratch here ✦',180,90);ctx.fillText('🌸  💕  🌸',180,116);
+  let scratching=false,revealed=0;
+  function scratch(x,y){ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,26,0,Math.PI*2);ctx.fill();revealed++;if(revealed>55&&!canvas.dataset.done){canvas.dataset.done='1';launchConfetti(60);showToast('You revealed it! 💕')}}
+  canvas.addEventListener('mousedown',()=>scratching=true);
+  canvas.addEventListener('mouseup',()=>scratching=false);
+  canvas.addEventListener('mousemove',e=>{if(!scratching)return;const r=canvas.getBoundingClientRect();scratch(e.clientX-r.left,e.clientY-r.top)});
+  canvas.addEventListener('touchmove',e=>{e.preventDefault();const r=canvas.getBoundingClientRect();scratch(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top)},{passive:false});
+}
+
+/* ═══════════ BINGO ═══════════ */
+const bingoEmojis=['💕','🌸','😂','🤗','🌙','💖','☕','🌷','✨','🎵','🍓','🌹','💗','🌺','🎀','🌈','💞','🏡','🌅','🦋','😊','🎁','🌼','💓','🫧'];
+function initBingo(){
+  const grid=document.getElementById('bingo-grid');if(!grid)return;grid.innerHTML='';
+  document.getElementById('bingo-msg').textContent='';
+  const picked=bingoEmojis.sort(()=>Math.random()-.5).slice(0,25);
+  picked.forEach(e=>{const cell=document.createElement('div');cell.className='bingo-cell';cell.textContent=e;cell.onclick=()=>{cell.classList.toggle('marked');launchConfetti(12)};grid.appendChild(cell)});
+}
+function checkBingo(){
+  const cells=[...document.querySelectorAll('.bingo-cell')];
+  const marked=cells.map(c=>c.classList.contains('marked'));
+  const size=5;let bingo=false;
+  // rows
+  for(let r=0;r<size;r++){if([0,1,2,3,4].every(c=>marked[r*size+c])){bingo=true;[0,1,2,3,4].forEach(c=>cells[r*size+c].classList.add('bingo-win'))}}
+  // cols
+  for(let c=0;c<size;c++){if([0,1,2,3,4].every(r=>marked[r*size+c])){bingo=true;[0,1,2,3,4].forEach(r=>cells[r*size+c].classList.add('bingo-win'))}}
+  // diags
+  if([0,6,12,18,24].every(i=>marked[i])){bingo=true;[0,6,12,18,24].forEach(i=>cells[i].classList.add('bingo-win'))}
+  if([4,8,12,16,20].every(i=>marked[i])){bingo=true;[4,8,12,16,20].forEach(i=>cells[i].classList.add('bingo-win'))}
+  const count=marked.filter(Boolean).length;
+  const msg=document.getElementById('bingo-msg');
+  if(bingo){msg.textContent='BINGO! 🎉 That line is pure us! 💖';launchConfetti(140)}
+  else if(count===0){msg.textContent='Click some emojis first! 🌸'}
+  else if(count>=20){msg.textContent='Almost there! Just a little more! 💕'}
+  else if(count>=10){msg.textContent=`${count} marked! Getting warmer 🌸`}
+  else{msg.textContent=`${count} marked — keep going! 💗`}
+}
+
+/* ═══════════ WISH JAR ═══════════ */
+const wishes=['Travel the whole world together 🌍','Watch every sunset hand in hand 🌅','Have our own little garden 🌷','Dance in the rain someday ☔','Cook a fancy dinner together 🍝','Get lost in a new city 🗺️','Build a cosy home full of love 🏡','Write each other letters ✉️','Have a whole day of zero worries 😌','Grow old together gracefully 👴👵','Share a thousand more laughs 😂','Make beautiful memories every day 📸'];
+let usedWishes=[];
+function pullWish(){
+  if(usedWishes.length===wishes.length)usedWishes=[];
+  const pool=wishes.filter(w=>!usedWishes.includes(w));
+  const w=pool[Math.floor(Math.random()*pool.length)];usedWishes.push(w);
+  const el=document.createElement('div');el.className='jar-wish';el.textContent=w;
+  document.getElementById('jar-list').appendChild(el);
+  launchConfetti(30);showToast('A wish for us 💕');
+}
+
+/* ═══════════ COUNTDOWN ═══════════ */
+const since=new Date('2023-02-14T00:00:00');
+function initCountdown(){
+  function tick(){
+    const diff=Math.max(0,Date.now()-since);
+    document.getElementById('cd-days').textContent=String(Math.floor(diff/86400000)).padStart(3,'0');
+    document.getElementById('cd-hours').textContent=String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('cd-mins').textContent=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+    document.getElementById('cd-secs').textContent=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  }
+  tick();setInterval(tick,1000);
+}
+
+/* ═══════════ STAR MAP ═══════════ */
+function initStarMap(){
+  const canvas=document.getElementById('star-canvas');if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  canvas.width=canvas.offsetWidth||800;canvas.height=260;
+  ctx.fillStyle='#12040f';ctx.fillRect(0,0,canvas.width,canvas.height);
+  for(let i=0;i<250;i++){
+    const x=Math.random()*canvas.width,y=Math.random()*canvas.height;
+    ctx.beginPath();ctx.arc(x,y,Math.random()*1.8+.3,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${215+Math.random()*40|0},${170+Math.random()*50|0},${220+Math.random()*35|0},${Math.random()*.85+.15})`;ctx.fill();
+  }
+  const grd=ctx.createRadialGradient(canvas.width/2,130,10,canvas.width/2,130,160);
+  grd.addColorStop(0,'rgba(232,96,138,.22)');grd.addColorStop(1,'transparent');
+  ctx.fillStyle=grd;ctx.fillRect(0,0,canvas.width,canvas.height);
+  const dots=[[.12,.28],[.25,.52],[.38,.22],[.5,.58],[.63,.28],[.76,.48],[.88,.2]];
+  ctx.strokeStyle='rgba(248,187,208,.38)';ctx.lineWidth=1;
+  dots.forEach(([px,py],i)=>{
+    const x=px*canvas.width,y=py*canvas.height;
+    if(i>0){const[ppx,ppy]=dots[i-1];ctx.beginPath();ctx.moveTo(ppx*canvas.width,ppy*canvas.height);ctx.lineTo(x,y);ctx.stroke()}
+    ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fillStyle='#f8bbd0';ctx.fill();
+    ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='rgba(248,187,208,.2)';ctx.fill();
+  });
+  function twinkle(){
+    for(let i=0;i<6;i++){const x=Math.random()*canvas.width,y=Math.random()*canvas.height;ctx.beginPath();ctx.arc(x,y,Math.random()*.9+.2,0,Math.PI*2);ctx.fillStyle=`rgba(255,255,255,${Math.random()*.9+.1})`;ctx.fill()}
+    setTimeout(twinkle,450);
+  }
+  twinkle();
+}
+
+/* ═══════════ LOVE METER ═══════════ */
+let meterRunning=false;
+function runMeter(){
+  if(meterRunning)return;meterRunning=true;
+  const fill=document.getElementById('meter-fill');
+  const pct=document.getElementById('meter-pct');
+  const lbl=document.getElementById('meter-lbl');
+  if(!fill)return;
+  fill.style.width='0%';pct.textContent='0%';lbl.textContent='Measuring…';
+  let v=0;
+  const iv=setInterval(()=>{
+    v+=Math.random()*8+2;
+    if(v>=100){clearInterval(iv);fill.style.width='100%';pct.textContent='∞ %';lbl.textContent='Off the charts — love too big to measure! 💗';launchConfetti(100);meterRunning=false}
+    else{fill.style.width=v+'%';pct.textContent=Math.floor(v)+'%'}
+  },60);
+}
+
+/* ═══════════ EMOJI STRIP ═══════════ */
+function initStrip(){
+  const emojis=['🌸','💕','🌷','💗','🌹','💖','✨','🎀','💝','🍓','🌺','💞','🎁','🌼','💓','🦋','🌈','🫧'];
+  const strip=document.getElementById('strip');if(!strip)return;strip.innerHTML='';
+  [...emojis,...emojis].forEach(e=>{const el=document.createElement('div');el.className='strip-item';el.textContent=e;strip.appendChild(el)});
+}
+
+/* ═══════════ CLICK SPARKLE ═══════════ */
+document.addEventListener('click',e=>{
+  if(['BUTTON','CANVAS','INPUT'].includes(e.target.tagName))return;
+  const s=document.createElement('span');
+  s.textContent=['✨','💕','🌸','💗','🌷','💖'][Math.floor(Math.random()*6)];
+  s.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;font-size:1.4rem;pointer-events:none;z-index:9999;animation:sparkle .8s ease forwards;transform:translate(-50%,-50%)`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),800);
+});
+
+window.addEventListener('resize',()=>{const c=document.getElementById('confetti-canvas');c.width=window.innerWidth;c.height=window.innerHeight});
+</script>
+</body>
+</html>
